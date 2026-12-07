@@ -17,6 +17,16 @@
   },
   "packageRules": [
     {
+      "description": "Lock file maintenance has no release timestamps, so do not apply minimumReleaseAge",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Work around renovatebot/renovate#45236: digest updates have no releaseTimestamp at branch stage, so timestamp-required leaves stability-days pending",
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "matchManagers": ["pre-commit"],
       "groupName": "pre-commit hooks"
     },
